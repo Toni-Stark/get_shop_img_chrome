@@ -1,0 +1,49 @@
+{
+  "name": "图片编号抓取",
+  "description": "抓取平台处方单和图片",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "icons": {
+    "16": "static/images/icon.png",
+    "48": "static/images/icon.png",
+    "128": "static/images/icon.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "js": [
+        "static/js/jquery-3.2.1.min.js",
+        "static/js/base64js.min.js",
+        "static/js/common.js",
+        "scripts/sub_service/pdd_ops.js",
+        "scripts/sub_service/jd_ops.js",
+        "scripts/sub_service/ele_ops.js",
+        "scripts/sub_service/meituan_ops.js",
+        "scripts/content.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "css": [
+        "scripts/content.css"
+      ]
+    }
+  ],
+  "host_permissions": ["<all_urls>"],
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "scripting"
+  ],
+  "web_accessible_resources": [{
+    "resources": ["static/images/update.png"],
+    "matches": ["<all_urls>"]
+  }]
+}
