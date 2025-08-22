@@ -26,7 +26,7 @@ const icp_tools_common_ops = {
     },
     isTaobao:function () {
         var host = window.location.host;
-        var host_kw = 'work.taobao.com';
+        var host_kw = 'work.tianmao.com';
         return (host_kw.indexOf( host ) > -1);
     },
     isEleme:function () {
